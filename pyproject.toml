@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "snowconf-check"
+version = "0.3.1"
+description = "Snowflake connection configuration validator and health checker"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "nullzone", email = "dev@nullzone.io"},
+]
+dependencies = [
+    "toml>=0.10.2",
+    "click>=8.0",
+    "rich>=13.0",
+    "httpx>=0.25.0",
+]
+
+[project.scripts]
+snowconf-check = "snowconf_check.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov", "ruff"]
